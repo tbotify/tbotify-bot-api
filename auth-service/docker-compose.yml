@@ -1,0 +1,24 @@
+services:
+  auth-service:
+    build:
+      context: ..
+      dockerfile: auth-service/Dockerfile
+    container_name: auth_service
+    env_file:
+      - .env
+    environment:
+      GRPC_TLS_CA: /certs/ca.crt
+      GRPC_TLS_CERT: /certs/auth.crt
+      GRPC_TLS_KEY: /certs/auth.key
+    volumes:
+      - ../certs/ca.crt:/certs/ca.crt:ro
+      - ../certs/auth.crt:/certs/auth.crt:ro
+      - ../certs/auth.key:/certs/auth.key:ro
+    restart: unless-stopped
+    stop_grace_period: 25s
+    networks:
+      - tbotify-bot-api
+
+networks:
+  tbotify-bot-api:
+    external: true

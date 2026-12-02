@@ -1,0 +1,45 @@
+services:
+  user-db:
+    image: postgres:16-alpine
+    container_name: user_db
+    env_file:
+      - .env
+    volumes:
+      - user-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+    networks:
+      - tbotify-bot-api
+
+  user-service:
+    build:
+      context: ..
+      dockerfile: user-service/Dockerfile
+    container_name: user_service
+    env_file:
+      - .env
+    environment:
+      GRPC_TLS_CA: /certs/ca.crt
+      GRPC_TLS_CERT: /certs/user.crt
+      GRPC_TLS_KEY: /certs/user.key
+    volumes:
+      - ../certs/ca.crt:/certs/ca.crt:ro
+      - ../certs/user.crt:/certs/user.crt:ro
+      - ../certs/user.key:/certs/user.key:ro
+    depends_on:
+      user-db:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - tbotify-bot-api
+
+volumes:
+  user-pgdata:
+
+networks:
+  tbotify-bot-api:
+    external: true

@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package user;
+
+option go_package = "common/proto/user";
+
+service UserService {
+  rpc GetUser(GetUserRequest) returns (UserResponse);
+  rpc CreateUser(CreateUserRequest) returns (UserCreatedResponse);
+  rpc DeleteUser(DeleteUserRequest) returns (UserDeletedResponse);
+}
+
+message GetUserRequest {
+  string telegram_id = 1;
+}
+
+message CreateUserRequest {
+  string telegram_id = 1;
+}
+
+message DeleteUserRequest {
+  string telegram_id = 1;
+}
+
+message UserResponse {
+  int64 id = 1;
+  string role = 2;
+  string telegram_id = 3;
+  string created_at = 4;
+  string updated_at = 5;
+}
+
+message UserCreatedResponse {
+  int64 id = 1;
+}
+
+message UserDeletedResponse {
+}

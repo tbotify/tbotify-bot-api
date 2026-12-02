@@ -1,0 +1,119 @@
+syntax = "proto3";
+
+package merchant;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "common/proto/merchant";
+
+service MerchantService {
+  rpc GetMerchant(GetMerchantRequest) returns (MerchantResponse);
+  rpc CreateMerchant(CreateMerchantRequest) returns (MerchantCreatedResponse);
+  rpc UpdateMerchant(UpdateMerchantRequest) returns (MerchantUpdatedResponse);
+  rpc DeleteMerchant(DeleteMerchantRequest) returns (MerchantDeletedResponse);
+}
+
+message GetMerchantRequest {
+  oneof identifier {
+    int64 id = 1;
+    string alias = 2;
+  }
+}
+
+message CreateMerchantRequest {
+  string alias = 1;
+  MerchantConfig config = 2;
+}
+
+message UpdateMerchantRequest {
+  int64 id = 1;
+  string alias = 2;
+  MerchantConfig config = 3;
+}
+
+message DeleteMerchantRequest {
+  int64 id = 1;
+}
+
+message MerchantResponse {
+  int64 id = 1;
+  string alias = 2;
+  MerchantConfig config = 3;
+  google.protobuf.Timestamp created_at = 4;
+  google.protobuf.Timestamp updated_at = 5;
+}
+
+message MerchantCreatedResponse {
+  int64 id = 1;
+}
+
+message MerchantUpdatedResponse {
+  google.protobuf.Timestamp updated_at = 1;
+}
+
+message MerchantDeletedResponse {}
+
+message MerchantConfig {
+  MerchantDetails merchant = 1;
+  map<string, string> banners = 2;
+  map<string, string> pricing = 3;
+  repeated Category categories = 4;
+  repeated Product products = 5;
+  repeated Item items = 6;
+  repeated FaqEntry faq = 7;
+}
+
+message MerchantDetails {
+  string terminal_key = 1;
+  string terminal_password = 2;
+  string token = 3;
+  int64 review_chat_id = 4;
+  string title = 5;
+  string description = 6;
+  string public_channel_url = 7;
+  string review_channel_url = 8;
+  string support_greeting = 9;
+}
+
+message Category {
+  string id = 1;
+}
+
+message Product {
+  string id = 1;
+  string description = 2;
+  string category_id = 3;
+  optional string item_description = 4;
+  optional string item_warning = 5;
+  optional string item_greeting = 6;
+  repeated ItemAttribute item_attributes = 7;
+}
+
+message Item {
+  string id = 1;
+  string title = 2;
+  string product_id = 3;
+  optional string description = 4;
+  optional string warning = 5;
+  optional string greeting = 6;
+  repeated ItemAttribute attributes = 7;
+  optional int64 duration = 8;
+}
+
+message ItemAttribute {
+  string id = 1;
+  string name = 2;
+  string text = 3;
+  ItemAttributeCheck check = 4;
+}
+
+enum ItemAttributeCheck {
+  ITEM_ATTRIBUTE_CHECK_UNSPECIFIED = 0;
+  ITEM_ATTRIBUTE_CHECK_NONE = 1;
+  ITEM_ATTRIBUTE_CHECK_EMAIL = 2;
+}
+
+message FaqEntry {
+  string question = 1;
+  string answer = 2;
+}

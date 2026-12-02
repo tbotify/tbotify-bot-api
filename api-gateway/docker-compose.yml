@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  api-gateway:
+    build:
+      context: ..
+      dockerfile: api-gateway/Dockerfile
+    container_name: api_gateway
+    env_file:
+      - .env
+    ports:
+      - "8080:8080"
+    networks:
+      - tbotify-bot-api
+
+networks:
+  tbotify-bot-api:
+    external: true

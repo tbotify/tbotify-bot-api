@@ -18,7 +18,8 @@ import (
 )
 
 const (
-	MAX_ALIAS_LEN = 128
+	MAX_ALIAS_LEN  = 128
+	MAX_FILTER_IDS = 100
 )
 
 type MerchantServer struct {
@@ -116,6 +117,139 @@ func (s *MerchantServer) DeleteMerchant(ctx context.Context, req *pb.DeleteMerch
 	}
 
 	return &pb.MerchantDeletedResponse{}, nil
+}
+
+func (s *MerchantServer) ListCategories(ctx context.Context, req *pb.ListCategoriesRequest) (*pb.ListCategoriesResponse, error) {
+	m, err := s.lookup(ctx, req.GetMerchant())
+	if err != nil {
+		return nil, err
+	}
+
+	return &pb.ListCategoriesResponse{
+		Categories: mapSlice(m.Config.Categories, fromModelCategory),
+	}, nil
+}
+
+func (s *MerchantServer) ListProducts(ctx context.Context, req *pb.ListProductsRequest) (*pb.ListProductsResponse, error) {
+	m, err := s.lookup(ctx, req.GetMerchant())
+	if err != nil {
+		return nil, err
+	}
+
+	cfg := &m.Config
+
+	ids, err := checkIDs("category", req.GetCategoryIds(), func(id string) bool { return cfg.Category(id) != nil })
+	if err != nil {
+		return nil, err
+	}
+
+	return &pb.ListProductsResponse{
+		Products: mapSlice(cfg.ProductsByCategories(ids), fromModelProduct),
+	}, nil
+}
+
+func (s *MerchantServer) ListItems(ctx context.Context, req *pb.ListItemsRequest) (*pb.ListItemsResponse, error) {
+	m, err := s.lookup(ctx, req.GetMerchant())
+	if err != nil {
+		return nil, err
+	}
+
+	cfg := &m.Config
+
+	ids, err := checkIDs("product", req.GetProductIds(), func(id string) bool { return cfg.Product(id) != nil })
+	if err != nil {
+		return nil, err
+	}
+
+	items := cfg.ItemsByProducts(ids)
+
+	return &pb.ListItemsResponse{
+		Items:   mapSlice(items, fromModelItem),
+		Pricing: cfg.PricesOf(items),
+	}, nil
+}
+
+func (s *MerchantServer) GetItem(ctx context.Context, req *pb.GetItemRequest) (*pb.GetItemResponse, error) {
+	if req.GetItemId() == "" {
+		return nil, status.Error(codes.InvalidArgument, "item id is required")
+	}
+
+	m, err := s.lookup(ctx, req.GetMerchant())
+	if err != nil {
+		return nil, err
+	}
+
+	cfg := &m.Config
+
+	item := cfg.ResolvedItem(req.GetItemId())
+	if item == nil {
+		return nil, status.Errorf(codes.NotFound, "item %q not found", req.GetItemId())
+	}
+
+	return &pb.GetItemResponse{
+		Item:  fromModelItem(*item),
+		Price: cfg.Pricing[item.ID],
+	}, nil
+}
+
+// lookup finds a merchant by id or alias.
+func (s *MerchantServer) lookup(ctx context.Context, ref *pb.MerchantRef) (*models.Merchant, error) {
+	var (
+		merchant *models.Merchant
+		err      error
+	)
+
+	switch id := ref.GetIdentifier().(type) {
+	case *pb.MerchantRef_Id:
+		if err := validateID(id.Id); err != nil {
+			return nil, err
+		}
+		merchant, err = s.repo.GetByID(ctx, id.Id)
+
+	case *pb.MerchantRef_Alias:
+		if err := validateAlias(id.Alias); err != nil {
+			return nil, err
+		}
+		merchant, err = s.repo.GetByAlias(ctx, id.Alias)
+
+	default:
+		return nil, status.Error(codes.InvalidArgument, "merchant id or alias is required")
+	}
+
+	if err != nil {
+		return nil, mapError(ctx, "get merchant", err)
+	}
+
+	return merchant, nil
+}
+
+// checkIDs drops duplicates and verifies that every requested id exists.
+func checkIDs(kind string, ids []string, exists func(string) bool) ([]string, error) {
+	if len(ids) > MAX_FILTER_IDS {
+		return nil, status.Errorf(codes.InvalidArgument, "too many %s ids (max %d)", kind, MAX_FILTER_IDS)
+	}
+
+	seen := make(map[string]struct{}, len(ids))
+	out := make([]string, 0, len(ids))
+
+	for _, id := range ids {
+		if id == "" {
+			return nil, status.Errorf(codes.InvalidArgument, "%s id must not be empty", kind)
+		}
+
+		if _, dup := seen[id]; dup {
+			continue
+		}
+
+		if !exists(id) {
+			return nil, status.Errorf(codes.NotFound, "%s %q not found", kind, id)
+		}
+
+		seen[id] = struct{}{}
+		out = append(out, id)
+	}
+
+	return out, nil
 }
 
 func validateID(id int64) error {

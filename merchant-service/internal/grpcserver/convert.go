@@ -22,7 +22,9 @@ func toModelConfig(c *pb.MerchantConfig) (models.MerchantConfig, error) {
 		Merchant:   toModelDetails(c.GetMerchant()),
 		Banners:    toModelStringMap(c.GetBanners()),
 		Pricing:    toModelStringMap(c.GetPricing()),
-		Categories: mapSlice(c.GetCategories(), func(x *pb.Category) models.Category { return models.Category{ID: x.GetId()} }),
+		Categories: mapSlice(c.GetCategories(), func(x *pb.Category) models.Category {
+			return models.Category{ID: x.GetId(), Name: x.GetName()}
+		}),
 		Products:   products,
 		Items:      items,
 		FAQ: mapSlice(c.GetFaq(), func(x *pb.FaqEntry) models.FaqEntry {
@@ -53,6 +55,7 @@ func toModelProduct(p *pb.Product) (models.Product, error) {
 
 	return models.Product{
 		ID:              p.GetId(),
+		Title:           p.GetTitle(),
 		Description:     p.GetDescription(),
 		Category:        p.GetCategoryId(),
 		ItemDescription: p.ItemDescription,
@@ -132,7 +135,7 @@ func fromModelConfig(c models.MerchantConfig) *pb.MerchantConfig {
 		},
 		Banners:    fromModelStringMap(c.Banners),
 		Pricing:    fromModelStringMap(c.Pricing),
-		Categories: mapSlice(c.Categories, func(x models.Category) *pb.Category { return &pb.Category{Id: x.ID} }),
+		Categories: mapSlice(c.Categories, fromModelCategory),
 		Products:   mapSlice(c.Products, fromModelProduct),
 		Items:      mapSlice(c.Items, fromModelItem),
 		Faq: mapSlice(c.FAQ, func(x models.FaqEntry) *pb.FaqEntry {
@@ -141,9 +144,14 @@ func fromModelConfig(c models.MerchantConfig) *pb.MerchantConfig {
 	}
 }
 
+func fromModelCategory(c models.Category) *pb.Category {
+	return &pb.Category{Id: c.ID, Name: c.Name}
+}
+
 func fromModelProduct(p models.Product) *pb.Product {
 	return &pb.Product{
 		Id:              p.ID,
+		Title:           p.Title,
 		Description:     p.Description,
 		CategoryId:      p.Category,
 		ItemDescription: p.ItemDescription,

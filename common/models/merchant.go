@@ -50,7 +50,8 @@ type Pricing map[string]*string
 type Categories []Category
 
 type Category struct {
-	ID string `json:"id"`
+	ID   string `json:"id"`
+	Name string `json:"name"`
 }
 
 const (
@@ -71,6 +72,7 @@ var AllBannerLocations = []string{
 
 type Product struct {
 	ID              string          `json:"id"`
+	Title           string          `json:"title"`
 	Description     string          `json:"description"`
 	Category        string          `json:"category_id"`
 	ItemDescription *string         `json:"item_description"`
@@ -184,6 +186,65 @@ func (c *MerchantConfig) ProductOfCategory(id string) *Product {
 	return nil
 }
 
+func (c *MerchantConfig) Category(id string) *Category {
+	return findByID([]Category(c.Categories), id, func(x Category) string { return x.ID })
+}
+
+// ProductsByCategories returns products of the given categories in config order.
+// An empty list means "no filter": all products are returned.
+func (c *MerchantConfig) ProductsByCategories(ids []string) []Product {
+	if len(ids) == 0 {
+		return c.Products
+	}
+
+	want := toSet(ids)
+
+	var out []Product
+	for _, p := range c.Products {
+		if _, ok := want[p.Category]; ok {
+			out = append(out, p)
+		}
+	}
+	return out
+}
+
+// ItemsByProducts returns items of the given products in config order.
+// An empty list means "no filter": all items are returned.
+func (c *MerchantConfig) ItemsByProducts(ids []string) []Item {
+	if len(ids) == 0 {
+		return c.Items
+	}
+
+	want := toSet(ids)
+
+	var out []Item
+	for _, it := range c.Items {
+		if _, ok := want[it.Product]; ok {
+			out = append(out, it)
+		}
+	}
+	return out
+}
+
+// PricesOf returns item id -> price for the given items that have a price set.
+func (c *MerchantConfig) PricesOf(items []Item) map[string]string {
+	out := make(map[string]string, len(items))
+	for _, it := range items {
+		if v := c.Pricing[it.ID]; v != nil {
+			out[it.ID] = *v
+		}
+	}
+	return out
+}
+
+func toSet(ids []string) map[string]struct{} {
+	set := make(map[string]struct{}, len(ids))
+	for _, id := range ids {
+		set[id] = struct{}{}
+	}
+	return set
+}
+
 func (c *MerchantConfig) ItemsByProduct(product string) []Item {
 	var out []Item
 	for _, it := range c.Items {
@@ -235,6 +296,50 @@ func (c *MerchantConfig) ItemGreeting(id string) *string {
 		return p.ItemGreeting
 	}
 	return nil
+}
+
+// ResolvedItem returns a copy of the item where an unset description, warning
+// and greeting fall back to the product's, and the product's attributes are
+// appended unless the item defines an attribute with the same id.
+func (c *MerchantConfig) ResolvedItem(id string) *Item {
+	it := c.Item(id)
+	if it == nil {
+		return nil
+	}
+
+	out := *it
+
+	p := c.Product(it.Product)
+	if p == nil {
+		return &out
+	}
+
+	if out.Description == nil {
+		out.Description = p.ItemDescription
+	}
+	if out.Warning == nil {
+		out.Warning = p.ItemWarning
+	}
+	if out.Greeting == nil {
+		out.Greeting = p.ItemGreeting
+	}
+
+	if len(p.ItemAttributes) > 0 {
+		have := make(map[string]struct{}, len(it.Attributes))
+		attrs := make([]ItemAttribute, 0, len(it.Attributes)+len(p.ItemAttributes))
+		for _, a := range it.Attributes {
+			have[a.ID] = struct{}{}
+			attrs = append(attrs, a)
+		}
+		for _, a := range p.ItemAttributes {
+			if _, ok := have[a.ID]; !ok {
+				attrs = append(attrs, a)
+			}
+		}
+		out.Attributes = attrs
+	}
+
+	return &out
 }
 
 func (c *MerchantConfig) ItemAttribute(id, item string) *ItemAttribute {

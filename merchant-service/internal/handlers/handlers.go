@@ -79,11 +79,35 @@ func (handlers *MerchantHandlers) createMerchant(w http.ResponseWriter, r *http.
 	network.RespondJSON(w, http.StatusCreated, map[string]int64{"id": id})
 }
 
+func (handlers *MerchantHandlers) deleteMerchant(w http.ResponseWriter, r *http.Request) {
+	ctx := r.Context()
+
+	if !network.RequireAdmin(w, r) {
+		return
+	}
+
+	id, err := network.ParseID(r)
+	if err != nil {
+		network.RespondError(w, http.StatusBadRequest, "Incorrect id!")
+		return
+	}
+
+	err = handlers.repo.Delete(ctx, id)
+	if err != nil {
+		network.RespondError(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+
+	network.RespondJSON(w, http.StatusOK, map[string]string{"status": "ok"})
+}
+
 func (handlers *MerchantHandlers) registerRoutes(router *mux.Router) {
 	router.HandleFunc("/{id:[0-9]+}", handlers.getMerchant).Methods("GET")
 	router.HandleFunc("/alias/{alias}", handlers.getMerchantByAlias).Methods("GET")
 
 	router.HandleFunc("/", handlers.createMerchant).Methods("POST")
+
+	router.HandleFunc("/{id:[0-9]+}", handlers.deleteMerchant).Methods("DELETE")
 }
 
 func RegisterUserHandlers(router *mux.Router, repo *repository.MerchantRepository) *MerchantHandlers {

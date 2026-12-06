@@ -11,6 +11,11 @@ service MerchantService {
   rpc CreateMerchant(CreateMerchantRequest) returns (MerchantCreatedResponse);
   rpc UpdateMerchant(UpdateMerchantRequest) returns (MerchantUpdatedResponse);
   rpc DeleteMerchant(DeleteMerchantRequest) returns (MerchantDeletedResponse);
+
+  rpc ListCategories(ListCategoriesRequest) returns (ListCategoriesResponse);
+  rpc ListProducts(ListProductsRequest) returns (ListProductsResponse);
+  rpc ListItems(ListItemsRequest) returns (ListItemsResponse);
+  rpc GetItem(GetItemRequest) returns (GetItemResponse);
 }
 
 message GetMerchantRequest {
@@ -77,10 +82,12 @@ message MerchantDetails {
 
 message Category {
   string id = 1;
+  string name = 2;
 }
 
 message Product {
   string id = 1;
+  string title = 8;
   string description = 2;
   string category_id = 3;
   optional string item_description = 4;
@@ -116,4 +123,49 @@ enum ItemAttributeCheck {
 message FaqEntry {
   string question = 1;
   string answer = 2;
+}
+
+message MerchantRef {
+  oneof identifier {
+    int64 id = 1;
+    string alias = 2;
+  }
+}
+
+message ListCategoriesRequest {
+  MerchantRef merchant = 1;
+}
+
+message ListCategoriesResponse {
+  repeated Category categories = 1;
+}
+
+message ListProductsRequest {
+  MerchantRef merchant = 1;
+  repeated string category_ids = 2; // empty = all products
+}
+
+message ListProductsResponse {
+  repeated Product products = 1;
+}
+
+message ListItemsRequest {
+  MerchantRef merchant = 1;
+  repeated string product_ids = 2; // empty = all items
+}
+
+message ListItemsResponse {
+  repeated Item items = 1;
+  map<string, string> pricing = 2; // item id -> price, only for returned items
+}
+
+message GetItemRequest {
+  MerchantRef merchant = 1;
+  string item_id = 2;
+}
+
+message GetItemResponse {
+  // description, warning, greeting and attributes already fall back to the product's
+  Item item = 1;
+  optional string price = 2; // unset if the item has no price
 }

@@ -712,6 +712,7 @@ func (x *MerchantDetails) GetSupportGreeting() string {
 type Category struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -753,9 +754,17 @@ func (x *Category) GetId() string {
 	return ""
 }
 
+func (x *Category) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
 type Product struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	Id              string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Title           string                 `protobuf:"bytes,8,opt,name=title,proto3" json:"title,omitempty"`
 	Description     string                 `protobuf:"bytes,2,opt,name=description,proto3" json:"description,omitempty"`
 	CategoryId      string                 `protobuf:"bytes,3,opt,name=category_id,json=categoryId,proto3" json:"category_id,omitempty"`
 	ItemDescription *string                `protobuf:"bytes,4,opt,name=item_description,json=itemDescription,proto3,oneof" json:"item_description,omitempty"`
@@ -799,6 +808,13 @@ func (*Product) Descriptor() ([]byte, []int) {
 func (x *Product) GetId() string {
 	if x != nil {
 		return x.Id
+	}
+	return ""
+}
+
+func (x *Product) GetTitle() string {
+	if x != nil {
+		return x.Title
 	}
 	return ""
 }
@@ -1065,6 +1081,481 @@ func (x *FaqEntry) GetAnswer() string {
 	return ""
 }
 
+type MerchantRef struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Types that are valid to be assigned to Identifier:
+	//
+	//	*MerchantRef_Id
+	//	*MerchantRef_Alias
+	Identifier    isMerchantRef_Identifier `protobuf_oneof:"identifier"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MerchantRef) Reset() {
+	*x = MerchantRef{}
+	mi := &file_common_proto_merchant_merchant_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MerchantRef) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MerchantRef) ProtoMessage() {}
+
+func (x *MerchantRef) ProtoReflect() protoreflect.Message {
+	mi := &file_common_proto_merchant_merchant_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MerchantRef.ProtoReflect.Descriptor instead.
+func (*MerchantRef) Descriptor() ([]byte, []int) {
+	return file_common_proto_merchant_merchant_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *MerchantRef) GetIdentifier() isMerchantRef_Identifier {
+	if x != nil {
+		return x.Identifier
+	}
+	return nil
+}
+
+func (x *MerchantRef) GetId() int64 {
+	if x != nil {
+		if x, ok := x.Identifier.(*MerchantRef_Id); ok {
+			return x.Id
+		}
+	}
+	return 0
+}
+
+func (x *MerchantRef) GetAlias() string {
+	if x != nil {
+		if x, ok := x.Identifier.(*MerchantRef_Alias); ok {
+			return x.Alias
+		}
+	}
+	return ""
+}
+
+type isMerchantRef_Identifier interface {
+	isMerchantRef_Identifier()
+}
+
+type MerchantRef_Id struct {
+	Id int64 `protobuf:"varint,1,opt,name=id,proto3,oneof"`
+}
+
+type MerchantRef_Alias struct {
+	Alias string `protobuf:"bytes,2,opt,name=alias,proto3,oneof"`
+}
+
+func (*MerchantRef_Id) isMerchantRef_Identifier() {}
+
+func (*MerchantRef_Alias) isMerchantRef_Identifier() {}
+
+type ListCategoriesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Merchant      *MerchantRef           `protobuf:"bytes,1,opt,name=merchant,proto3" json:"merchant,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListCategoriesRequest) Reset() {
+	*x = ListCategoriesRequest{}
+	mi := &file_common_proto_merchant_merchant_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListCategoriesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListCategoriesRequest) ProtoMessage() {}
+
+func (x *ListCategoriesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_common_proto_merchant_merchant_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListCategoriesRequest.ProtoReflect.Descriptor instead.
+func (*ListCategoriesRequest) Descriptor() ([]byte, []int) {
+	return file_common_proto_merchant_merchant_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *ListCategoriesRequest) GetMerchant() *MerchantRef {
+	if x != nil {
+		return x.Merchant
+	}
+	return nil
+}
+
+type ListCategoriesResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Categories    []*Category            `protobuf:"bytes,1,rep,name=categories,proto3" json:"categories,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListCategoriesResponse) Reset() {
+	*x = ListCategoriesResponse{}
+	mi := &file_common_proto_merchant_merchant_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListCategoriesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListCategoriesResponse) ProtoMessage() {}
+
+func (x *ListCategoriesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_common_proto_merchant_merchant_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListCategoriesResponse.ProtoReflect.Descriptor instead.
+func (*ListCategoriesResponse) Descriptor() ([]byte, []int) {
+	return file_common_proto_merchant_merchant_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *ListCategoriesResponse) GetCategories() []*Category {
+	if x != nil {
+		return x.Categories
+	}
+	return nil
+}
+
+type ListProductsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Merchant      *MerchantRef           `protobuf:"bytes,1,opt,name=merchant,proto3" json:"merchant,omitempty"`
+	CategoryIds   []string               `protobuf:"bytes,2,rep,name=category_ids,json=categoryIds,proto3" json:"category_ids,omitempty"` // empty = all products
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListProductsRequest) Reset() {
+	*x = ListProductsRequest{}
+	mi := &file_common_proto_merchant_merchant_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListProductsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListProductsRequest) ProtoMessage() {}
+
+func (x *ListProductsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_common_proto_merchant_merchant_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListProductsRequest.ProtoReflect.Descriptor instead.
+func (*ListProductsRequest) Descriptor() ([]byte, []int) {
+	return file_common_proto_merchant_merchant_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *ListProductsRequest) GetMerchant() *MerchantRef {
+	if x != nil {
+		return x.Merchant
+	}
+	return nil
+}
+
+func (x *ListProductsRequest) GetCategoryIds() []string {
+	if x != nil {
+		return x.CategoryIds
+	}
+	return nil
+}
+
+type ListProductsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Products      []*Product             `protobuf:"bytes,1,rep,name=products,proto3" json:"products,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListProductsResponse) Reset() {
+	*x = ListProductsResponse{}
+	mi := &file_common_proto_merchant_merchant_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListProductsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListProductsResponse) ProtoMessage() {}
+
+func (x *ListProductsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_common_proto_merchant_merchant_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListProductsResponse.ProtoReflect.Descriptor instead.
+func (*ListProductsResponse) Descriptor() ([]byte, []int) {
+	return file_common_proto_merchant_merchant_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *ListProductsResponse) GetProducts() []*Product {
+	if x != nil {
+		return x.Products
+	}
+	return nil
+}
+
+type ListItemsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Merchant      *MerchantRef           `protobuf:"bytes,1,opt,name=merchant,proto3" json:"merchant,omitempty"`
+	ProductIds    []string               `protobuf:"bytes,2,rep,name=product_ids,json=productIds,proto3" json:"product_ids,omitempty"` // empty = all items
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListItemsRequest) Reset() {
+	*x = ListItemsRequest{}
+	mi := &file_common_proto_merchant_merchant_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListItemsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListItemsRequest) ProtoMessage() {}
+
+func (x *ListItemsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_common_proto_merchant_merchant_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListItemsRequest.ProtoReflect.Descriptor instead.
+func (*ListItemsRequest) Descriptor() ([]byte, []int) {
+	return file_common_proto_merchant_merchant_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *ListItemsRequest) GetMerchant() *MerchantRef {
+	if x != nil {
+		return x.Merchant
+	}
+	return nil
+}
+
+func (x *ListItemsRequest) GetProductIds() []string {
+	if x != nil {
+		return x.ProductIds
+	}
+	return nil
+}
+
+type ListItemsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*Item                `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	Pricing       map[string]string      `protobuf:"bytes,2,rep,name=pricing,proto3" json:"pricing,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"` // item id -> price, only for returned items
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListItemsResponse) Reset() {
+	*x = ListItemsResponse{}
+	mi := &file_common_proto_merchant_merchant_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListItemsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListItemsResponse) ProtoMessage() {}
+
+func (x *ListItemsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_common_proto_merchant_merchant_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListItemsResponse.ProtoReflect.Descriptor instead.
+func (*ListItemsResponse) Descriptor() ([]byte, []int) {
+	return file_common_proto_merchant_merchant_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *ListItemsResponse) GetItems() []*Item {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+func (x *ListItemsResponse) GetPricing() map[string]string {
+	if x != nil {
+		return x.Pricing
+	}
+	return nil
+}
+
+type GetItemRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Merchant      *MerchantRef           `protobuf:"bytes,1,opt,name=merchant,proto3" json:"merchant,omitempty"`
+	ItemId        string                 `protobuf:"bytes,2,opt,name=item_id,json=itemId,proto3" json:"item_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetItemRequest) Reset() {
+	*x = GetItemRequest{}
+	mi := &file_common_proto_merchant_merchant_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetItemRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetItemRequest) ProtoMessage() {}
+
+func (x *GetItemRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_common_proto_merchant_merchant_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetItemRequest.ProtoReflect.Descriptor instead.
+func (*GetItemRequest) Descriptor() ([]byte, []int) {
+	return file_common_proto_merchant_merchant_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *GetItemRequest) GetMerchant() *MerchantRef {
+	if x != nil {
+		return x.Merchant
+	}
+	return nil
+}
+
+func (x *GetItemRequest) GetItemId() string {
+	if x != nil {
+		return x.ItemId
+	}
+	return ""
+}
+
+type GetItemResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// description, warning, greeting and attributes already fall back to the product's
+	Item          *Item   `protobuf:"bytes,1,opt,name=item,proto3" json:"item,omitempty"`
+	Price         *string `protobuf:"bytes,2,opt,name=price,proto3,oneof" json:"price,omitempty"` // unset if the item has no price
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetItemResponse) Reset() {
+	*x = GetItemResponse{}
+	mi := &file_common_proto_merchant_merchant_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetItemResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetItemResponse) ProtoMessage() {}
+
+func (x *GetItemResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_common_proto_merchant_merchant_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetItemResponse.ProtoReflect.Descriptor instead.
+func (*GetItemResponse) Descriptor() ([]byte, []int) {
+	return file_common_proto_merchant_merchant_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *GetItemResponse) GetItem() *Item {
+	if x != nil {
+		return x.Item
+	}
+	return nil
+}
+
+func (x *GetItemResponse) GetPrice() string {
+	if x != nil && x.Price != nil {
+		return *x.Price
+	}
+	return ""
+}
+
 var File_common_proto_merchant_merchant_proto protoreflect.FileDescriptor
 
 const file_common_proto_merchant_merchant_proto_rawDesc = "" +
@@ -1123,11 +1614,13 @@ const file_common_proto_merchant_merchant_proto_rawDesc = "" +
 	"\vdescription\x18\x06 \x01(\tR\vdescription\x12,\n" +
 	"\x12public_channel_url\x18\a \x01(\tR\x10publicChannelUrl\x12,\n" +
 	"\x12review_channel_url\x18\b \x01(\tR\x10reviewChannelUrl\x12)\n" +
-	"\x10support_greeting\x18\t \x01(\tR\x0fsupportGreeting\"\x1a\n" +
+	"\x10support_greeting\x18\t \x01(\tR\x0fsupportGreeting\".\n" +
 	"\bCategory\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\"\xd8\x02\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\"\xee\x02\n" +
 	"\aProduct\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12 \n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
+	"\x05title\x18\b \x01(\tR\x05title\x12 \n" +
 	"\vdescription\x18\x02 \x01(\tR\vdescription\x12\x1f\n" +
 	"\vcategory_id\x18\x03 \x01(\tR\n" +
 	"categoryId\x12.\n" +
@@ -1162,16 +1655,53 @@ const file_common_proto_merchant_merchant_proto_rawDesc = "" +
 	"\x05check\x18\x04 \x01(\x0e2\x1c.merchant.ItemAttributeCheckR\x05check\">\n" +
 	"\bFaqEntry\x12\x1a\n" +
 	"\bquestion\x18\x01 \x01(\tR\bquestion\x12\x16\n" +
-	"\x06answer\x18\x02 \x01(\tR\x06answer*y\n" +
+	"\x06answer\x18\x02 \x01(\tR\x06answer\"E\n" +
+	"\vMerchantRef\x12\x10\n" +
+	"\x02id\x18\x01 \x01(\x03H\x00R\x02id\x12\x16\n" +
+	"\x05alias\x18\x02 \x01(\tH\x00R\x05aliasB\f\n" +
+	"\n" +
+	"identifier\"J\n" +
+	"\x15ListCategoriesRequest\x121\n" +
+	"\bmerchant\x18\x01 \x01(\v2\x15.merchant.MerchantRefR\bmerchant\"L\n" +
+	"\x16ListCategoriesResponse\x122\n" +
+	"\n" +
+	"categories\x18\x01 \x03(\v2\x12.merchant.CategoryR\n" +
+	"categories\"k\n" +
+	"\x13ListProductsRequest\x121\n" +
+	"\bmerchant\x18\x01 \x01(\v2\x15.merchant.MerchantRefR\bmerchant\x12!\n" +
+	"\fcategory_ids\x18\x02 \x03(\tR\vcategoryIds\"E\n" +
+	"\x14ListProductsResponse\x12-\n" +
+	"\bproducts\x18\x01 \x03(\v2\x11.merchant.ProductR\bproducts\"f\n" +
+	"\x10ListItemsRequest\x121\n" +
+	"\bmerchant\x18\x01 \x01(\v2\x15.merchant.MerchantRefR\bmerchant\x12\x1f\n" +
+	"\vproduct_ids\x18\x02 \x03(\tR\n" +
+	"productIds\"\xb9\x01\n" +
+	"\x11ListItemsResponse\x12$\n" +
+	"\x05items\x18\x01 \x03(\v2\x0e.merchant.ItemR\x05items\x12B\n" +
+	"\apricing\x18\x02 \x03(\v2(.merchant.ListItemsResponse.PricingEntryR\apricing\x1a:\n" +
+	"\fPricingEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\\\n" +
+	"\x0eGetItemRequest\x121\n" +
+	"\bmerchant\x18\x01 \x01(\v2\x15.merchant.MerchantRefR\bmerchant\x12\x17\n" +
+	"\aitem_id\x18\x02 \x01(\tR\x06itemId\"Z\n" +
+	"\x0fGetItemResponse\x12\"\n" +
+	"\x04item\x18\x01 \x01(\v2\x0e.merchant.ItemR\x04item\x12\x19\n" +
+	"\x05price\x18\x02 \x01(\tH\x00R\x05price\x88\x01\x01B\b\n" +
+	"\x06_price*y\n" +
 	"\x12ItemAttributeCheck\x12$\n" +
 	" ITEM_ATTRIBUTE_CHECK_UNSPECIFIED\x10\x00\x12\x1d\n" +
 	"\x19ITEM_ATTRIBUTE_CHECK_NONE\x10\x01\x12\x1e\n" +
-	"\x1aITEM_ATTRIBUTE_CHECK_EMAIL\x10\x022\xdc\x02\n" +
+	"\x1aITEM_ATTRIBUTE_CHECK_EMAIL\x10\x022\x86\x05\n" +
 	"\x0fMerchantService\x12G\n" +
 	"\vGetMerchant\x12\x1c.merchant.GetMerchantRequest\x1a\x1a.merchant.MerchantResponse\x12T\n" +
 	"\x0eCreateMerchant\x12\x1f.merchant.CreateMerchantRequest\x1a!.merchant.MerchantCreatedResponse\x12T\n" +
 	"\x0eUpdateMerchant\x12\x1f.merchant.UpdateMerchantRequest\x1a!.merchant.MerchantUpdatedResponse\x12T\n" +
-	"\x0eDeleteMerchant\x12\x1f.merchant.DeleteMerchantRequest\x1a!.merchant.MerchantDeletedResponseB\x17Z\x15common/proto/merchantb\x06proto3"
+	"\x0eDeleteMerchant\x12\x1f.merchant.DeleteMerchantRequest\x1a!.merchant.MerchantDeletedResponse\x12S\n" +
+	"\x0eListCategories\x12\x1f.merchant.ListCategoriesRequest\x1a .merchant.ListCategoriesResponse\x12M\n" +
+	"\fListProducts\x12\x1d.merchant.ListProductsRequest\x1a\x1e.merchant.ListProductsResponse\x12D\n" +
+	"\tListItems\x12\x1a.merchant.ListItemsRequest\x1a\x1b.merchant.ListItemsResponse\x12>\n" +
+	"\aGetItem\x12\x18.merchant.GetItemRequest\x1a\x19.merchant.GetItemResponseB\x17Z\x15common/proto/merchantb\x06proto3"
 
 var (
 	file_common_proto_merchant_merchant_proto_rawDescOnce sync.Once
@@ -1186,7 +1716,7 @@ func file_common_proto_merchant_merchant_proto_rawDescGZIP() []byte {
 }
 
 var file_common_proto_merchant_merchant_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_common_proto_merchant_merchant_proto_msgTypes = make([]protoimpl.MessageInfo, 17)
+var file_common_proto_merchant_merchant_proto_msgTypes = make([]protoimpl.MessageInfo, 27)
 var file_common_proto_merchant_merchant_proto_goTypes = []any{
 	(ItemAttributeCheck)(0),         // 0: merchant.ItemAttributeCheck
 	(*GetMerchantRequest)(nil),      // 1: merchant.GetMerchantRequest
@@ -1204,20 +1734,30 @@ var file_common_proto_merchant_merchant_proto_goTypes = []any{
 	(*Item)(nil),                    // 13: merchant.Item
 	(*ItemAttribute)(nil),           // 14: merchant.ItemAttribute
 	(*FaqEntry)(nil),                // 15: merchant.FaqEntry
-	nil,                             // 16: merchant.MerchantConfig.BannersEntry
-	nil,                             // 17: merchant.MerchantConfig.PricingEntry
-	(*timestamppb.Timestamp)(nil),   // 18: google.protobuf.Timestamp
+	(*MerchantRef)(nil),             // 16: merchant.MerchantRef
+	(*ListCategoriesRequest)(nil),   // 17: merchant.ListCategoriesRequest
+	(*ListCategoriesResponse)(nil),  // 18: merchant.ListCategoriesResponse
+	(*ListProductsRequest)(nil),     // 19: merchant.ListProductsRequest
+	(*ListProductsResponse)(nil),    // 20: merchant.ListProductsResponse
+	(*ListItemsRequest)(nil),        // 21: merchant.ListItemsRequest
+	(*ListItemsResponse)(nil),       // 22: merchant.ListItemsResponse
+	(*GetItemRequest)(nil),          // 23: merchant.GetItemRequest
+	(*GetItemResponse)(nil),         // 24: merchant.GetItemResponse
+	nil,                             // 25: merchant.MerchantConfig.BannersEntry
+	nil,                             // 26: merchant.MerchantConfig.PricingEntry
+	nil,                             // 27: merchant.ListItemsResponse.PricingEntry
+	(*timestamppb.Timestamp)(nil),   // 28: google.protobuf.Timestamp
 }
 var file_common_proto_merchant_merchant_proto_depIdxs = []int32{
 	9,  // 0: merchant.CreateMerchantRequest.config:type_name -> merchant.MerchantConfig
 	9,  // 1: merchant.UpdateMerchantRequest.config:type_name -> merchant.MerchantConfig
 	9,  // 2: merchant.MerchantResponse.config:type_name -> merchant.MerchantConfig
-	18, // 3: merchant.MerchantResponse.created_at:type_name -> google.protobuf.Timestamp
-	18, // 4: merchant.MerchantResponse.updated_at:type_name -> google.protobuf.Timestamp
-	18, // 5: merchant.MerchantUpdatedResponse.updated_at:type_name -> google.protobuf.Timestamp
+	28, // 3: merchant.MerchantResponse.created_at:type_name -> google.protobuf.Timestamp
+	28, // 4: merchant.MerchantResponse.updated_at:type_name -> google.protobuf.Timestamp
+	28, // 5: merchant.MerchantUpdatedResponse.updated_at:type_name -> google.protobuf.Timestamp
 	10, // 6: merchant.MerchantConfig.merchant:type_name -> merchant.MerchantDetails
-	16, // 7: merchant.MerchantConfig.banners:type_name -> merchant.MerchantConfig.BannersEntry
-	17, // 8: merchant.MerchantConfig.pricing:type_name -> merchant.MerchantConfig.PricingEntry
+	25, // 7: merchant.MerchantConfig.banners:type_name -> merchant.MerchantConfig.BannersEntry
+	26, // 8: merchant.MerchantConfig.pricing:type_name -> merchant.MerchantConfig.PricingEntry
 	11, // 9: merchant.MerchantConfig.categories:type_name -> merchant.Category
 	12, // 10: merchant.MerchantConfig.products:type_name -> merchant.Product
 	13, // 11: merchant.MerchantConfig.items:type_name -> merchant.Item
@@ -1225,19 +1765,36 @@ var file_common_proto_merchant_merchant_proto_depIdxs = []int32{
 	14, // 13: merchant.Product.item_attributes:type_name -> merchant.ItemAttribute
 	14, // 14: merchant.Item.attributes:type_name -> merchant.ItemAttribute
 	0,  // 15: merchant.ItemAttribute.check:type_name -> merchant.ItemAttributeCheck
-	1,  // 16: merchant.MerchantService.GetMerchant:input_type -> merchant.GetMerchantRequest
-	2,  // 17: merchant.MerchantService.CreateMerchant:input_type -> merchant.CreateMerchantRequest
-	3,  // 18: merchant.MerchantService.UpdateMerchant:input_type -> merchant.UpdateMerchantRequest
-	4,  // 19: merchant.MerchantService.DeleteMerchant:input_type -> merchant.DeleteMerchantRequest
-	5,  // 20: merchant.MerchantService.GetMerchant:output_type -> merchant.MerchantResponse
-	6,  // 21: merchant.MerchantService.CreateMerchant:output_type -> merchant.MerchantCreatedResponse
-	7,  // 22: merchant.MerchantService.UpdateMerchant:output_type -> merchant.MerchantUpdatedResponse
-	8,  // 23: merchant.MerchantService.DeleteMerchant:output_type -> merchant.MerchantDeletedResponse
-	20, // [20:24] is the sub-list for method output_type
-	16, // [16:20] is the sub-list for method input_type
-	16, // [16:16] is the sub-list for extension type_name
-	16, // [16:16] is the sub-list for extension extendee
-	0,  // [0:16] is the sub-list for field type_name
+	16, // 16: merchant.ListCategoriesRequest.merchant:type_name -> merchant.MerchantRef
+	11, // 17: merchant.ListCategoriesResponse.categories:type_name -> merchant.Category
+	16, // 18: merchant.ListProductsRequest.merchant:type_name -> merchant.MerchantRef
+	12, // 19: merchant.ListProductsResponse.products:type_name -> merchant.Product
+	16, // 20: merchant.ListItemsRequest.merchant:type_name -> merchant.MerchantRef
+	13, // 21: merchant.ListItemsResponse.items:type_name -> merchant.Item
+	27, // 22: merchant.ListItemsResponse.pricing:type_name -> merchant.ListItemsResponse.PricingEntry
+	16, // 23: merchant.GetItemRequest.merchant:type_name -> merchant.MerchantRef
+	13, // 24: merchant.GetItemResponse.item:type_name -> merchant.Item
+	1,  // 25: merchant.MerchantService.GetMerchant:input_type -> merchant.GetMerchantRequest
+	2,  // 26: merchant.MerchantService.CreateMerchant:input_type -> merchant.CreateMerchantRequest
+	3,  // 27: merchant.MerchantService.UpdateMerchant:input_type -> merchant.UpdateMerchantRequest
+	4,  // 28: merchant.MerchantService.DeleteMerchant:input_type -> merchant.DeleteMerchantRequest
+	17, // 29: merchant.MerchantService.ListCategories:input_type -> merchant.ListCategoriesRequest
+	19, // 30: merchant.MerchantService.ListProducts:input_type -> merchant.ListProductsRequest
+	21, // 31: merchant.MerchantService.ListItems:input_type -> merchant.ListItemsRequest
+	23, // 32: merchant.MerchantService.GetItem:input_type -> merchant.GetItemRequest
+	5,  // 33: merchant.MerchantService.GetMerchant:output_type -> merchant.MerchantResponse
+	6,  // 34: merchant.MerchantService.CreateMerchant:output_type -> merchant.MerchantCreatedResponse
+	7,  // 35: merchant.MerchantService.UpdateMerchant:output_type -> merchant.MerchantUpdatedResponse
+	8,  // 36: merchant.MerchantService.DeleteMerchant:output_type -> merchant.MerchantDeletedResponse
+	18, // 37: merchant.MerchantService.ListCategories:output_type -> merchant.ListCategoriesResponse
+	20, // 38: merchant.MerchantService.ListProducts:output_type -> merchant.ListProductsResponse
+	22, // 39: merchant.MerchantService.ListItems:output_type -> merchant.ListItemsResponse
+	24, // 40: merchant.MerchantService.GetItem:output_type -> merchant.GetItemResponse
+	33, // [33:41] is the sub-list for method output_type
+	25, // [25:33] is the sub-list for method input_type
+	25, // [25:25] is the sub-list for extension type_name
+	25, // [25:25] is the sub-list for extension extendee
+	0,  // [0:25] is the sub-list for field type_name
 }
 
 func init() { file_common_proto_merchant_merchant_proto_init() }
@@ -1251,13 +1808,18 @@ func file_common_proto_merchant_merchant_proto_init() {
 	}
 	file_common_proto_merchant_merchant_proto_msgTypes[11].OneofWrappers = []any{}
 	file_common_proto_merchant_merchant_proto_msgTypes[12].OneofWrappers = []any{}
+	file_common_proto_merchant_merchant_proto_msgTypes[15].OneofWrappers = []any{
+		(*MerchantRef_Id)(nil),
+		(*MerchantRef_Alias)(nil),
+	}
+	file_common_proto_merchant_merchant_proto_msgTypes[23].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_common_proto_merchant_merchant_proto_rawDesc), len(file_common_proto_merchant_merchant_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   17,
+			NumMessages:   27,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

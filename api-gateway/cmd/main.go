@@ -102,4 +102,10 @@ func loadServices(router *proxy.Router, serviceProvider *utils.ServiceProvider, 
 		Alias: "/api/auth",
 		URL:   cfg.AuthServiceURL,
 	}, router)
+
+	serviceProvider.RegisterService(utils.Service{
+		Name:  "payment-service",
+		Alias: "/api/payment",
+		URL:   cfg.PaymentServiceURL,
+	}, router)
 }

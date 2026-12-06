@@ -17,6 +17,7 @@ type Config struct {
 	MerchantServiceURL string
 	UserServiceURL     string
 	AuthServiceURL     string
+	PaymentServiceURL  string
 }
 
 func LoadConfig() (Config, error) {
@@ -32,6 +33,7 @@ func LoadConfig() (Config, error) {
 		MerchantServiceURL: r.Required("MERCHANT_SERVICE_URL"),
 		UserServiceURL:     r.Required("USER_SERVICE_URL"),
 		AuthServiceURL:     r.Required("AUTH_SERVICE_URL"),
+		PaymentServiceURL:  r.Required("PAYMENT_SERVICE_URL"),
 	}
 
 	if err := errors.Join(r.Errs...); err != nil {

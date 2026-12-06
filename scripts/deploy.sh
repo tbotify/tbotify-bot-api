@@ -8,7 +8,7 @@ docker network inspect tbotify-bot-api >/dev/null 2>&1 || docker network create 
 
 docker build -t tbotify-migrate -f migrations/Dockerfile .
 
-SERVICES_WITH_DB=("user-service:user-db" "merchant-service:merchant-db")
+SERVICES_WITH_DB=("user-service:user-db" "merchant-service:merchant-db", "payment-service:order-db")
 SERVICES_WITHOUT_DB=("auth-service")
 
 for item in "${SERVICES_WITH_DB[@]}"; do

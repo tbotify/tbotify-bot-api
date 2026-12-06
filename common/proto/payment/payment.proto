@@ -1,0 +1,76 @@
+syntax = "proto3";
+
+package payment;
+
+import "google/protobuf/timestamp.proto";
+import "common/proto/merchant/merchant.proto";
+
+option go_package = "common/proto/payment";
+
+service PaymentService {
+  rpc CreateOrder(CreateOrderRequest) returns (Order);
+  rpc GetOrder(GetOrderRequest) returns (Order);
+  rpc ListOrders(ListOrdersRequest) returns (ListOrdersResponse);
+  rpc CancelOrder(CancelOrderRequest) returns (Order);
+}
+
+enum OrderStatus {
+  ORDER_STATUS_UNSPECIFIED = 0;
+  ORDER_STATUS_PENDING = 1;   // создан, ждёт оплаты
+  ORDER_STATUS_PAID = 2;
+  ORDER_STATUS_CANCELLED = 3; // отменён пользователем до оплаты
+  ORDER_STATUS_EXPIRED = 4;   // не оплачен за TTL
+}
+
+message OrderAttribute {
+  string id = 1;
+  string name = 2;
+  string value = 3;
+}
+
+message Order {
+  int64 id = 1;                         // он же InvId для Робокассы
+  string item_id = 2;
+  string item_title = 3;                // снимок на момент заказа
+  int64 amount_minor = 4;               // копейки
+  string currency = 5;
+  OrderStatus status = 6;
+  string pay_url = 7;                   // только у PENDING
+  repeated OrderAttribute attributes = 8;
+  google.protobuf.Timestamp expires_at = 9;
+  google.protobuf.Timestamp paid_at = 10;
+  google.protobuf.Timestamp created_at = 11;
+}
+
+message CreateOrderRequest {
+  merchant.MerchantRef merchant = 1;
+  int64 telegram_id = 2;
+  string item_id = 3;
+  map<string, string> attributes = 4;   // id атрибута -> значение
+  string idempotency_key = 5;           // бот: order-uuid из FSM
+}
+
+message GetOrderRequest {
+  merchant.MerchantRef merchant = 1;
+  int64 telegram_id = 2;                // владелец; чужой заказ = NOT_FOUND
+  int64 order_id = 3;
+}
+
+message ListOrdersRequest {
+  merchant.MerchantRef merchant = 1;
+  int64 telegram_id = 2;
+  repeated OrderStatus statuses = 3;    // пусто = все статусы
+  int32 page_size = 4;                  // 0 = 20 по умолчанию, максимум 100
+  string page_token = 5;                // пусто = первая страница
+}
+
+message ListOrdersResponse {
+  repeated Order orders = 1;            // новые первыми
+  string next_page_token = 2;           // пусто = страниц больше нет
+}
+
+message CancelOrderRequest {
+  merchant.MerchantRef merchant = 1;
+  int64 telegram_id = 2;
+  int64 order_id = 3;
+}

@@ -23,6 +23,13 @@ func RespondJSON(w http.ResponseWriter, status int, data interface{}) {
 	json.NewEncoder(w).Encode(data)
 }
 
+func RespondPlain(w http.ResponseWriter, status int, data interface{}) {
+	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+
+	w.WriteHeader(status)
+	json.NewEncoder(w).Encode(data)
+}
+
 func RespondError(w http.ResponseWriter, status int, message string) {
 	RespondJSON(w, status, map[string]string{"error": message})
 }

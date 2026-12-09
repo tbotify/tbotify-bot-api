@@ -69,8 +69,9 @@ message MerchantConfig {
 }
 
 message MerchantDetails {
-  string terminal_key = 1;
-  string terminal_password = 2;
+  string terminal_key = 1;         // Робокасса: MerchantLogin
+  string terminal_password = 2;    // Робокасса: Password #1 (подпись ссылки на оплату и SuccessURL)
+  string terminal_password2 = 10;  // Робокасса: Password #2 (подпись ResultURL)
   string token = 3;
   int64 review_chat_id = 4;
   string title = 5;

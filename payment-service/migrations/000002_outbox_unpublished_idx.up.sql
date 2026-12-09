@@ -1,0 +1,1 @@
+CREATE INDEX outbox_unpublished_idx ON outbox (id) WHERE published_at IS NULL;

@@ -84,7 +84,7 @@ func run() error {
 	grpcSrv := grpc.NewServer(
 		grpc.Creds(creds),
 		grpc.ChainUnaryInterceptor(
-			crypto.RequireClient("bot", "auth-service"),
+			crypto.RequireClient("bot", "auth-service", "payment-service"),
 		),
 	)
 	pb.RegisterMerchantServiceServer(grpcSrv, grpcserver.NewMerchantServer(repo))

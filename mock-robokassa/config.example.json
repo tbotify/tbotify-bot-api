@@ -1,0 +1,15 @@
+{
+  "shops": {
+    "demo": {
+      "password1": "mock_password_1",
+      "password2": "mock_password_2",
+      "test_password1": "mock_test_password_1",
+      "test_password2": "mock_test_password_2",
+      "algo": "md5",
+      "result_method": "GET",
+      "result_url": "http://api-gateway:8080/api/payment/robokassa/demo-vpn-shop/result",
+      "success_url": "http://localhost:8080/api/payment/robokassa/demo-vpn-shop/success",
+      "fail_url": "http://localhost:8080/api/payment/robokassa/demo-vpn-shop/fail"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+# cp config.example.json config.json && docker compose up -d --build
+services:
+  mock-robokassa:
+    build: .
+    container_name: mock_robokassa
+    ports:
+      - "8090:8090"
+    volumes:
+      - ./config.json:/config/config.json:ro
+    restart: unless-stopped
+    networks:
+      - tbotify-bot-api
+
+networks:
+  tbotify-bot-api:
+    external: true

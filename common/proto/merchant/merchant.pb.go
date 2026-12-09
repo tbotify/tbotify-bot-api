@@ -602,18 +602,19 @@ func (x *MerchantConfig) GetFaq() []*FaqEntry {
 }
 
 type MerchantDetails struct {
-	state            protoimpl.MessageState `protogen:"open.v1"`
-	TerminalKey      string                 `protobuf:"bytes,1,opt,name=terminal_key,json=terminalKey,proto3" json:"terminal_key,omitempty"`
-	TerminalPassword string                 `protobuf:"bytes,2,opt,name=terminal_password,json=terminalPassword,proto3" json:"terminal_password,omitempty"`
-	Token            string                 `protobuf:"bytes,3,opt,name=token,proto3" json:"token,omitempty"`
-	ReviewChatId     int64                  `protobuf:"varint,4,opt,name=review_chat_id,json=reviewChatId,proto3" json:"review_chat_id,omitempty"`
-	Title            string                 `protobuf:"bytes,5,opt,name=title,proto3" json:"title,omitempty"`
-	Description      string                 `protobuf:"bytes,6,opt,name=description,proto3" json:"description,omitempty"`
-	PublicChannelUrl string                 `protobuf:"bytes,7,opt,name=public_channel_url,json=publicChannelUrl,proto3" json:"public_channel_url,omitempty"`
-	ReviewChannelUrl string                 `protobuf:"bytes,8,opt,name=review_channel_url,json=reviewChannelUrl,proto3" json:"review_channel_url,omitempty"`
-	SupportGreeting  string                 `protobuf:"bytes,9,opt,name=support_greeting,json=supportGreeting,proto3" json:"support_greeting,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	TerminalKey       string                 `protobuf:"bytes,1,opt,name=terminal_key,json=terminalKey,proto3" json:"terminal_key,omitempty"`                    // Робокасса: MerchantLogin
+	TerminalPassword  string                 `protobuf:"bytes,2,opt,name=terminal_password,json=terminalPassword,proto3" json:"terminal_password,omitempty"`     // Робокасса: Password #1 (подпись ссылки на оплату и SuccessURL)
+	TerminalPassword2 string                 `protobuf:"bytes,10,opt,name=terminal_password2,json=terminalPassword2,proto3" json:"terminal_password2,omitempty"` // Робокасса: Password #2 (подпись ResultURL)
+	Token             string                 `protobuf:"bytes,3,opt,name=token,proto3" json:"token,omitempty"`
+	ReviewChatId      int64                  `protobuf:"varint,4,opt,name=review_chat_id,json=reviewChatId,proto3" json:"review_chat_id,omitempty"`
+	Title             string                 `protobuf:"bytes,5,opt,name=title,proto3" json:"title,omitempty"`
+	Description       string                 `protobuf:"bytes,6,opt,name=description,proto3" json:"description,omitempty"`
+	PublicChannelUrl  string                 `protobuf:"bytes,7,opt,name=public_channel_url,json=publicChannelUrl,proto3" json:"public_channel_url,omitempty"`
+	ReviewChannelUrl  string                 `protobuf:"bytes,8,opt,name=review_channel_url,json=reviewChannelUrl,proto3" json:"review_channel_url,omitempty"`
+	SupportGreeting   string                 `protobuf:"bytes,9,opt,name=support_greeting,json=supportGreeting,proto3" json:"support_greeting,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *MerchantDetails) Reset() {
@@ -656,6 +657,13 @@ func (x *MerchantDetails) GetTerminalKey() string {
 func (x *MerchantDetails) GetTerminalPassword() string {
 	if x != nil {
 		return x.TerminalPassword
+	}
+	return ""
+}
+
+func (x *MerchantDetails) GetTerminalPassword2() string {
+	if x != nil {
+		return x.TerminalPassword2
 	}
 	return ""
 }
@@ -1604,10 +1612,12 @@ const file_common_proto_merchant_merchant_proto_rawDesc = "" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a:\n" +
 	"\fPricingEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xdc\x02\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x8b\x03\n" +
 	"\x0fMerchantDetails\x12!\n" +
 	"\fterminal_key\x18\x01 \x01(\tR\vterminalKey\x12+\n" +
-	"\x11terminal_password\x18\x02 \x01(\tR\x10terminalPassword\x12\x14\n" +
+	"\x11terminal_password\x18\x02 \x01(\tR\x10terminalPassword\x12-\n" +
+	"\x12terminal_password2\x18\n" +
+	" \x01(\tR\x11terminalPassword2\x12\x14\n" +
 	"\x05token\x18\x03 \x01(\tR\x05token\x12$\n" +
 	"\x0ereview_chat_id\x18\x04 \x01(\x03R\freviewChatId\x12\x14\n" +
 	"\x05title\x18\x05 \x01(\tR\x05title\x12 \n" +

@@ -66,6 +66,7 @@ issue user "user-service" "serverAuth" "DNS:user-service,DNS:localhost,IP:127.0.
 issue auth   "auth-service" "clientAuth"
 issue bot    "bot"          "clientAuth"
 issue merchant "merchant-service" "serverAuth" "DNS:merchant-service,DNS:localhost,IP:127.0.0.1"
+issue payment "payment-service" "serverAuth,clientAuth" "DNS:payment-service,DNS:localhost,IP:127.0.0.1"
 
 cp "$CA_DIR/ca.crt" "$CERTS_DIR/ca.crt"
 
@@ -75,7 +76,7 @@ chmod 644 "$CERTS_DIR"/*.crt "$CERTS_DIR"/*.key
 
 # ---------- проверка ----------
 echo "==> проверка"
-for n in user auth bot merchant; do
+for n in user auth bot merchant payment; do
   openssl verify -CAfile "$CERTS_DIR/ca.crt" "$CERTS_DIR/$n.crt"
   openssl x509 -in "$CERTS_DIR/$n.crt" -noout -enddate
 done

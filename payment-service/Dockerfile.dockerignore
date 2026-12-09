@@ -1,0 +1,8 @@
+# Не тащим секреты и мусор в образ (контекст — корень репозитория)
+payment-service/.env
+payment-service/tests
+payment-service/migrations
+payment-service/scripts
+payment-service/docker-compose.yml
+payment-service/Dockerfile*
+**/.DS_Store

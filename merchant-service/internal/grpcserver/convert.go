@@ -19,14 +19,14 @@ func toModelConfig(c *pb.MerchantConfig) (models.MerchantConfig, error) {
 	}
 
 	return models.MerchantConfig{
-		Merchant:   toModelDetails(c.GetMerchant()),
-		Banners:    toModelStringMap(c.GetBanners()),
-		Pricing:    toModelStringMap(c.GetPricing()),
+		Merchant: toModelDetails(c.GetMerchant()),
+		Banners:  toModelStringMap(c.GetBanners()),
+		Pricing:  toModelStringMap(c.GetPricing()),
 		Categories: mapSlice(c.GetCategories(), func(x *pb.Category) models.Category {
 			return models.Category{ID: x.GetId(), Name: x.GetName()}
 		}),
-		Products:   products,
-		Items:      items,
+		Products: products,
+		Items:    items,
 		FAQ: mapSlice(c.GetFaq(), func(x *pb.FaqEntry) models.FaqEntry {
 			return models.FaqEntry{Question: x.GetQuestion(), Answer: x.GetAnswer()}
 		}),
@@ -35,15 +35,16 @@ func toModelConfig(c *pb.MerchantConfig) (models.MerchantConfig, error) {
 
 func toModelDetails(d *pb.MerchantDetails) models.MerchantDetails {
 	return models.MerchantDetails{
-		TerminalKey:      d.GetTerminalKey(),
-		TerminalPassword: d.GetTerminalPassword(),
-		Token:            d.GetToken(),
-		ReviewChatId:     d.GetReviewChatId(),
-		Title:            d.GetTitle(),
-		Description:      d.GetDescription(),
-		PublicChannelUrl: d.GetPublicChannelUrl(),
-		ReviewChannelUrl: d.GetReviewChannelUrl(),
-		SupportGreeting:  d.GetSupportGreeting(),
+		TerminalKey:       d.GetTerminalKey(),
+		TerminalPassword:  d.GetTerminalPassword(),
+		TerminalPassword2: d.GetTerminalPassword2(),
+		Token:             d.GetToken(),
+		ReviewChatId:      d.GetReviewChatId(),
+		Title:             d.GetTitle(),
+		Description:       d.GetDescription(),
+		PublicChannelUrl:  d.GetPublicChannelUrl(),
+		ReviewChannelUrl:  d.GetReviewChannelUrl(),
+		SupportGreeting:   d.GetSupportGreeting(),
 	}
 }
 
@@ -123,15 +124,16 @@ func fromModelConfig(c models.MerchantConfig) *pb.MerchantConfig {
 
 	return &pb.MerchantConfig{
 		Merchant: &pb.MerchantDetails{
-			TerminalKey:      d.TerminalKey,
-			TerminalPassword: d.TerminalPassword,
-			Token:            d.Token,
-			ReviewChatId:     d.ReviewChatId,
-			Title:            d.Title,
-			Description:      d.Description,
-			PublicChannelUrl: d.PublicChannelUrl,
-			ReviewChannelUrl: d.ReviewChannelUrl,
-			SupportGreeting:  d.SupportGreeting,
+			TerminalKey:       d.TerminalKey,
+			TerminalPassword:  d.TerminalPassword,
+			TerminalPassword2: d.TerminalPassword2,
+			Token:             d.Token,
+			ReviewChatId:      d.ReviewChatId,
+			Title:             d.Title,
+			Description:       d.Description,
+			PublicChannelUrl:  d.PublicChannelUrl,
+			ReviewChannelUrl:  d.ReviewChannelUrl,
+			SupportGreeting:   d.SupportGreeting,
 		},
 		Banners:    fromModelStringMap(c.Banners),
 		Pricing:    fromModelStringMap(c.Pricing),

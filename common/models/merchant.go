@@ -33,15 +33,16 @@ type FaqEntry struct {
 }
 
 type MerchantDetails struct {
-	TerminalKey      string `json:"terminal_key"`
-	TerminalPassword string `json:"terminal_password"`
-	Token            string `json:"token"`
-	ReviewChatId     int64  `json:"review_chat_id"`
-	Title            string `json:"title"`
-	Description      string `json:"description"`
-	PublicChannelUrl string `json:"public_channel_url"`
-	ReviewChannelUrl string `json:"review_channel_url"`
-	SupportGreeting  string `json:"support_greeting"`
+	TerminalKey       string `json:"terminal_key"`
+	TerminalPassword  string `json:"terminal_password"`
+	TerminalPassword2 string `json:"terminal_password2"`
+	Token             string `json:"token"`
+	ReviewChatId      int64  `json:"review_chat_id"`
+	Title             string `json:"title"`
+	Description       string `json:"description"`
+	PublicChannelUrl  string `json:"public_channel_url"`
+	ReviewChannelUrl  string `json:"review_channel_url"`
+	SupportGreeting   string `json:"support_greeting"`
 }
 
 type Banners map[string]*string
@@ -378,6 +379,7 @@ func (m *Merchant) GetDto() Merchant {
 	d := &newMerchant.Config.Merchant
 	d.TerminalKey = ""
 	d.TerminalPassword = ""
+	d.TerminalPassword2 = ""
 	d.Token = ""
 	d.ReviewChatId = 0
 
